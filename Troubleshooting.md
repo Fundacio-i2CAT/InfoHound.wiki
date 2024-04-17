@@ -1,12 +1,13 @@
-
 ## All tasks with "running" state [to be solved]
-This happens after restarting InfoHound several times. Why? I don't know. But it can be easily solved by updating the state in the Postgres database.
+This issue may occur after restarting InfoHound several times. While the exact cause is unknown, it can be easily resolved by updating the state in the Postgres database.
+
 ```
 psql -U USERNAME -W infohound_db
-update infohound_tasks set celerey_id=Null;
+update infohound_tasks set celery_id=NULL;
 ```
-Remember that the default USERNAME and PASSWORD is "postgres", you can change them in the `infohound_project/settings.py` file.
-For Docker, you can access Postgres with the following command:
-```
+Please note that the default username and password are usually "postgres", but you can change them in the infohound_project/settings.py file.
+For Docker installations, you can access Postgres using the following command:
+```bash
 docker exec -it CONTAINER psql -U USERNAME -W infohound_db
 ```
+Replace CONTAINER with the name of your Docker container.
